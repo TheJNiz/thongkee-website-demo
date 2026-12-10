@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en-MY">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thong Kee Kopitiam | Come, sit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Nunito+Sans:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="lib/tk.css">
+<style>
+:root { --ink: #43101e; --mint: #d5ecdc; --teal: #17695a; --red: #c8391f; --sun: #f2b632; --night: #2b2358; --white: #fffdf7; --gut: clamp(20px, 4.6vw, 80px); }
+* { box-sizing: border-box; margin: 0; } html { scroll-behavior: smooth; } body { background: var(--mint); color: var(--ink); font: 500 clamp(17px, 1.25vw, 20px)/1.45 "Nunito Sans", system-ui, sans-serif; overflow-x: clip; }
+h1, h2 { font-family: Shrikhand, Georgia, serif; font-weight: 400; line-height: 1; letter-spacing: -.01em; text-wrap: balance; } h1 { font-size: clamp(60px, min(9.4vw, 19svh), 156px); } h2 { font-size: clamp(42px, min(5.8vw, 13svh), 96px); } h3 { font-size: 1.15em; font-weight: 900; line-height: 1.2; }
+a { color: inherit; text-underline-offset: 4px; } ul { list-style: none; padding: 0; } img { display: block; max-width: 100%; } button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; } :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 26px; border-radius: 12px; background: var(--red); color: #fff; font-weight: 700; text-decoration: none; transition: background .15s; } .btn:hover { background: #a12a14; }
+section { padding: clamp(80px, 9vw, 140px) var(--gut); }
+/* The walk */
+.walk { height: 620svh; padding: 0; position: relative; } .stage { position: sticky; top: 0; height: 100svh; min-height: 340px; overflow: hidden; background: #a9dbe8; } #scene { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; }
+header { position: absolute; z-index: 3; inset: 0 0 auto; padding: 14px var(--gut); display: flex; align-items: center; gap: clamp(14px, 2.4vw, 36px); font-weight: 700; transition: color .4s; } header .logo { margin-right: auto; } header img { width: 84px; } header a:not(.btn) { text-decoration: none; padding: 10px 0; } header a:not(.btn):hover { text-decoration: underline; } header .btn { min-height: 46px; padding: 0 18px; }
+.say { position: absolute; z-index: 2; left: var(--gut); top: clamp(84px, 13svh, 128px); width: min(760px, calc(100% - 2 * var(--gut))); opacity: 0; visibility: hidden; transform: translateY(14px); transition: opacity .35s, transform .35s, visibility .35s; pointer-events: none; } .say.on { opacity: 1; visibility: visible; transform: none; } .say.on :is(a, button) { pointer-events: auto; } .say p { margin-top: 14px; max-width: 25em; font-weight: 700; } .say .btn { margin-top: 18px; } .say h2 { font-size: clamp(34px, min(4.2vw, 11svh), 68px); }
+.say.board { width: max-content; max-width: min(620px, calc(100% - 2 * var(--gut))); background: var(--white); border-radius: 20px; padding: 26px 32px 28px; box-shadow: 0 14px 40px rgb(40 8 20 / .22); }
+header nav { display: flex; gap: 4px; background: var(--white); border-radius: 12px; padding: 0 8px; } header nav a { padding: 10px 14px !important; }
+/* Tap card */
+#card { position: absolute; z-index: 5; width: 330px; background: var(--white); border-radius: 18px; padding: 20px; box-shadow: 0 18px 50px rgb(40 8 20 / .35); display: none; } #card.on { display: block; animation: pop .22s cubic-bezier(.2, 1.4, .5, 1); } @keyframes pop { from { transform: translateY(10px) scale(.96); } } #card h3 { padding-right: 60px; } #card > p { margin: 6px 0 14px; } #card .pic { width: 100%; height: 170px; object-fit: cover; border-radius: 10px; margin-bottom: 14px; } #card .go { display: flex; align-items: center; gap: 14px; background: var(--mint); border-radius: 12px; padding: 10px 14px; text-decoration: none; font-weight: 900; line-height: 1.2; } #card .go:hover { background: #bfe0ca; } #card .go img { width: 58px; height: 58px; object-fit: contain; } #card .go small { display: block; font-weight: 500; font-size: 16px; } #x { position: absolute; top: 8px; right: 8px; min-height: 44px; padding: 0 12px; font-weight: 700; }
+.who { position: absolute; z-index: 4; left: var(--gut); bottom: 70px; display: flex; gap: 8px; } .who button { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap; } .who button:focus-visible { position: static; clip-path: none; width: auto; height: auto; min-height: 48px; padding: 0 18px; border-radius: 12px; background: var(--ink); color: #fff; font-weight: 700; outline-color: #fff; }
+/* The table */
+.eat { background: var(--white); text-align: center; } .eat > p { margin-top: 16px; } .top { position: relative; width: min(1060px, 100%); aspect-ratio: 1; margin: 54px auto 0; border-radius: 50%; border: 18px solid #8b4a2b; background: radial-gradient(circle at 30% 25%, #fff, #eceeeb 70%); box-shadow: inset 0 0 0 3px #d9dcd8, 0 30px 70px rgb(67 16 30 / .2); } .top li { position: absolute; left: calc(50% + var(--x) * 1%); top: calc(50% + var(--y) * 1%); transform: translate(-50%, -50%); width: 24%; } .top li:first-child { width: 22%; } .top img { height: clamp(90px, 13vw, 176px); width: 100%; object-fit: contain; filter: drop-shadow(0 12px 10px rgb(67 16 30 / .25)); transition: transform .3s cubic-bezier(.2, 1.4, .4, 1); } .top li:first-child img { height: clamp(120px, 21vw, 280px); } .top li:hover img { transform: rotate(-5deg) scale(1.06); } .top h3 { margin-top: 10px; }
+.app { background: var(--red); color: #fff; display: grid; grid-template-columns: 1.2fr auto; gap: clamp(32px, 8vw, 130px); align-items: center; padding-block: 0; overflow: hidden; } .app > div:first-child { padding-block: 100px; } .app p { margin: 20px 0 26px; max-width: 25em; } .get { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; } .get > a { padding: 14px 4px; font-weight: 700; } .app [data-phone] { font-size: clamp(15px, 1.5vw, 23px); align-self: end; margin: 70px 5vw -9em 0; }
+.shop .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px; } .packs { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(14px, 2.4vw, 40px); margin-top: 56px; } .packs a { text-decoration: none; } .packs img { width: 84%; margin: 0 auto 20px; filter: drop-shadow(0 18px 16px rgb(67 16 30 / .28)); transition: transform .3s cubic-bezier(.2, 1.4, .4, 1); } .packs a:hover img { transform: translateY(-10px) rotate(-2deg); } .packs b { font-weight: 900; }
+.outs { background: var(--sun); } .outs ul { columns: 3; column-gap: clamp(24px, 4vw, 70px); margin-top: 46px; } .outs li { break-inside: avoid; border-top: 2px solid var(--ink); } .outs li a { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 13px 0; text-decoration: none; } .outs b { font-size: 1.35em; font-weight: 900; } .outs a:hover b { text-decoration: underline; } .outs span { text-align: right; }
+footer { background: var(--ink); color: #fff; padding: 44px var(--gut) 96px; display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; } footer a { margin-right: 20px; display: inline-block; padding: 8px 0; }
+@media (max-width: 860px) {
+  .hide-s { display: none; } header { padding: 10px 16px; } header img { width: 62px; } header .btn { font-size: 16px; padding: 0 16px; } .say { top: 88px; } .say.board { padding: 18px 20px 20px; left: 16px; max-width: calc(100% - 32px); } .say p { margin-top: 10px; line-height: 1.35; } .say .btn { margin-top: 14px; min-height: 50px; } .walk { height: 760svh; }
+  #card { left: 12px !important; right: 12px; width: auto; top: auto !important; bottom: 64px; } #card .pic { height: 140px; } section { padding-block: 72px; }
+  .top { aspect-ratio: auto; border-radius: 28px; border-width: 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 30px 12px; padding: 28px 14px; margin-top: 34px; } .top li, .top li:first-child { position: static; transform: none; width: auto; } .top li:first-child { grid-column: 1 / -1; } .top img { height: 110px; } .top li:first-child img { height: 210px; }
+  .packs { grid-template-columns: 1fr 1fr; gap: 34px 14px; margin-top: 36px; } .packs p { font-size: 16px; } .shop .head .btn { width: 100%; } .app { grid-template-columns: minmax(0, 1fr); } .app > div:first-child { padding-block: 72px 0; } .app [data-phone] { margin: 0 auto -9em; } .outs ul { columns: 1; }
+}
+@media (max-height: 480px) { .say { top: 62px; } .say p { margin-top: 4px; font-size: 16px; } .say .btn { margin-top: 8px; min-height: 44px; } header img { width: 52px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<main id="top">
+<section class="walk" id="walk" aria-label="A walk through a busy Thong Kee"><div class="stage" id="stage">
+  <canvas id="scene" role="img" aria-label="A busy kopitiam: families and friends having coffee, uncles with the newspaper, staff pulling tea, and people walking past"></canvas>
+  <header><a class="logo" href="#top" aria-label="Thong Kee, back to top"><img src="images/logo.webp" alt=""></a><nav class="hide-s" aria-label="Main"><a href="#menu">Menu</a><a href="#shop">Shop</a><a href="#outlets">Outlets</a></nav><a class="btn" href="#app">Get the app</a></header>
+  <div class="say on"><h1>Come, sit.</h1><p>Tap any table to see what they’re having.</p><button class="btn" id="join" type="button">Take a seat</button></div>
+  <div class="say board"><h2>Kopi first, talk later</h2><p>Grandma’s table, office lunch, uncles with the paper. Same shop.</p></div>
+  <div class="say board"><h2>Scan, then keep talking</h2><p>Order from the QR on your table. Nobody has to get up.</p></div>
+  <div class="say board"><h2>That’s your number</h2><p>Tap the kiosk, watch the screen, collect your kopi.</p></div>
+  <div class="say board"><h2>Not staying? Tapau.</h2><p>Order pick up or delivery in the Thong Kee app.</p><a class="btn" data-link="web">Order now</a></div>
+  <div class="who" id="who" role="group" aria-label="People in the kopitiam"></div>
+  <div id="card" role="dialog" aria-label="What they’re having"></div>
+</div></section>
+<section class="eat" id="menu"><h2>On the tables</h2><p><a data-link="menu">See the full menu</a></p><ul class="top" id="dishes"></ul></section>
+<section class="app" id="app"><div><h2>Save your seat the walk</h2><p>Pick up, delivery and points to collect, all in the Thong Kee app.</p><div class="get"><span data-stores style="display:contents"></span><a data-link="web">or use your browser</a></div></div><div data-phone></div></section>
+<section class="shop" id="shop"><div class="head"><h2>The same kopi, at home</h2><a class="btn" data-link="shop">Go to the shop</a></div><div class="packs" id="packs"></div></section>
+<section class="outs" id="outlets"><h2>Find your table</h2><ul id="outs"></ul></section>
+</main>
+<footer><p>Thong Kee Malaysia Kopitiam, since 1988</p><p><a data-link="ig">Instagram</a><a data-link="fb">Facebook</a><a data-link="shop">Shop</a></p></footer>
+<script src="lib/tk.js"></script><script src="lib/kopitiam.js"></script>
+<script>
+const $ = (id) => document.getElementById(id), L = TK.links;
+// Who's at each table: [name, line, what they're having]. A number is a dish; pack-… is from the shop.
+const who = {
+  friends: ['The regulars', 'Same seats, same jokes, same order.', '200'], uncles: ['The uncles', 'One kopi lasts exactly one newspaper. There’s another pack at home.', 'kopio'], family: ['Three generations', 'Ah Ma says eat. Small boss says croissant.', '307'], office: ['Office lunch', 'Nobody is talking about work.', '400'], grandparents: ['Saturday with Ah Gong', 'One claypot, three spoons.', '402'], teens: ['After tuition', 'She scanned. He’s paying.', '312'], couple: ['One donut, two people', 'This is how you find out.', '312'], laptop: ['Working from kopitiam', 'The meeting could have been a Teh O Lemon.', '212'], students: ['Study group', 'So far, they’ve studied the menu.', '309'], night: ['Family dinner', 'Everyone’s sharing. Almost everyone.', '400'],
+  boy: ['The boy on the Yamaha', 'He’s from our old photo album.', null, 'old-shop.webp', 'A boy sitting on a motorbike in the old shop'], uncle: ['The man behind 1+1', 'Wong Mun Thong mixed Hainan coffee with tea and called it 1+1.', '200', 'founder.webp', 'Wong Mun Thong, founder of Thong Kee'], screen: ['Order display', 'When your number turns green, your food’s ready.', 'app'], kiosk: ['The kiosk', 'Tap what you want, pay, and take a number.', 'app'], rider: ['Off to your place', 'Delivery comes from the app.', 'app'], cat: ['The cat', 'Not on the menu.'], you: ['That’s you', 'Boss! Eat what today?', 'app'],
+};
+const go = (k) => { const d = TK.menu.find((m) => m.code === k), q = TK.packs.find((m) => m.id === k); const [href, img, t, sm] = d ? [L.web, d.pic, d.name, `RM${d.price}`] : q ? [L.shop, 'pack-' + q.id, q.name, `RM${q.price}, from the shop`] : [L.web, 'cup', 'Order in the app', 'Pick up or delivery']; return `<a class="go" href="${href}" target="_blank" rel="noopener"><img src="${TK.img}${img}.webp" alt=""><span>${t}<small>${sm}</small></span></a>`; };
+const K = Kopitiam($('scene'), { still: TK.still }), card = $('card'); let from = null;
+function show(s, focus) {
+  const [n, l, k, img, alt] = who[s.id]; card.innerHTML = `${img ? `<img class="pic" src="${TK.img}${img}" alt="${alt}">` : ''}<h3>${n}</h3><p>${l}</p>${k ? go(k) : ''}<button id="x" type="button"${img ? ' style="top:auto;bottom:100%;background:#fffdf7;border-radius:12px 12px 0 0"' : ''}>Close</button>`; card.classList.remove('on'); void card.offsetWidth; card.classList.add('on');
+  const st = $('stage').getBoundingClientRect(), x = (s.x - K.cam) * K.k, h = card.offsetHeight; card.style.left = Math.max(16, Math.min(st.width - 346, x + 60)) + 'px'; card.style.top = Math.max(84, Math.min(st.height - h - 20, s.y * K.k - h * .55)) + 'px'; $('x').onclick = () => { hide(); from?.focus(); }; if (focus) $('x').focus(); K.hover(s.id);
+}
+const hide = () => { card.classList.remove('on'); K.hover(null); };
+$('scene').addEventListener('click', (e) => { const s = K.hit(e); from = null; s ? show(s) : hide(); });
+$('scene').addEventListener('mousemove', (e) => { const s = K.hit(e); $('scene').style.cursor = s ? 'pointer' : ''; if (!card.classList.contains('on')) K.hover(s?.id); });
+addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(); });
+// Keyboard: tab through the tables
+const walk = $('walk'), run = () => walk.offsetHeight - innerHeight, jump = (x) => scrollTo({ top: walk.offsetTop + K.at(x) * run(), behavior: 'instant' });
+Object.keys(who).filter((i) => i !== 'cat' && i !== 'you').forEach((id) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = who[id][0]; b.onfocus = () => { if (b.matches(':focus-visible')) jump(K.spot(id).x); }; b.onclick = () => { from = b; scrolled(); show(K.spot(id), true); }; $('who').append(b); });
+$('join').onclick = () => { if (!K.sit(() => show({ ...K.spot('friends'), id: 'you', x: K.spot('friends').x + 90 }))) show({ ...K.spot('friends'), id: 'you' }); $('join').textContent = 'You’re in'; };
+// Scroll is the walk
+const says = [...document.querySelectorAll('.say')], cuts = [0, .14, .36, .6, .86]; let old = 0, lastP = 0;
+function scrolled() { const p = Math.max(0, Math.min(1, (scrollY - walk.offsetTop) / run())); K.pan(p); let n = 0; cuts.forEach((v, i) => { if (p >= v) n = i; }); if (n !== old) { says[old].classList.remove('on'); says[n].classList.add('on'); old = n; } if (Math.abs(p - lastP) > .025) { hide(); lastP = p; } }
+addEventListener('scroll', scrolled, { passive: true }); addEventListener('resize', scrolled); scrolled();
+new IntersectionObserver(([e]) => K.play(e.isIntersecting)).observe($('stage'));
+// The table
+const order = ['200', '400', '307', '402', '212', '309', '312'];
+$('dishes').innerHTML = order.map((code, i) => { const m = TK.menu.find((v) => v.code === code), a = (i - 1) / 6 * Math.PI * 2 - Math.PI / 2; return `<li style="--x:${i ? (Math.cos(a) * 33.5).toFixed(1) : 0};--y:${i ? (Math.sin(a) * 33.5).toFixed(1) : 0}"><img loading="lazy" src="${TK.img}${m.pic}.webp" alt=""><h3>${m.name}</h3>RM${m.price}</li>`; }).join('');
+$('packs').innerHTML = TK.packs.map((m) => `<a href="${L.shop}" target="_blank" rel="noopener"><img loading="lazy" src="${TK.img}pack-${m.id}.webp" alt=""><h3>${m.name}</h3><p>${m.text}</p><b>RM${m.price}</b></a>`).join('');
+$('outs').innerHTML = TK.outlets.map((o) => `<li><a href="${o.url}" target="_blank" rel="noopener"><b>${o.name}</b><span>${o.area}</span></a></li>`).join('');
+</script>
+</body>
+</html>
