@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en-MY">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thong Kee Kopitiam | Hello boss</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Rokkitt:wght@800;900&family=Yellowtail&display=swap">
+<link rel="stylesheet" href="lib/tk.css">
+<style>
+:root { --g: #488d41; --dg: #1f4d1a; --a: #fba919; --b: #a65a1d; --k: #3a1f08; --paper: #fffaf0; --gut: clamp(20px, 5vw, 88px); --slab: Rokkitt, Rockwell, serif; }
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--paper); color: var(--k); font: 500 clamp(16px, 1.2vw, 19px)/1.55 "Plus Jakarta Sans", system-ui, sans-serif; overflow-x: clip; }
+h1, h2 { font: 900 clamp(52px, 6.6vw, 112px)/.88 var(--slab); letter-spacing: -.025em; text-wrap: balance; } h2 { font-size: clamp(46px, 5.6vw, 92px); }
+em { font: 400 1.08em/.8 Yellowtail, cursive; letter-spacing: 0; color: var(--g); }
+a { color: inherit; text-underline-offset: 4px; } ul { list-style: none; padding: 0; } img, svg { display: block; max-width: 100%; } button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+:focus-visible { outline: 3px solid var(--k); outline-offset: 3px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 26px; border-radius: 99px; background: var(--dg); color: #fff; font-weight: 700; text-decoration: none; transition: background .15s, transform .15s; } .btn:hover { background: var(--k); } .btn:active { transform: scale(.96); }
+section { position: relative; padding: clamp(80px, 10vw, 152px) var(--gut); }
+header { position: absolute; z-index: 5; inset: 0 0 auto; display: flex; align-items: center; gap: clamp(14px, 2.2vw, 34px); padding: 14px var(--gut); font-weight: 600; } header .logo { margin-right: auto; } header img { width: 92px; } header a:not(.btn) { text-decoration: none; padding: 10px 0; } header a:not(.btn):hover { text-decoration: underline; } header .btn { min-height: 44px; padding: 0 20px; }
+/* Hero */
+.hero { min-height: max(780px, 100svh); padding-top: 120px; padding-bottom: 60px; display: grid; grid-template-columns: 1fr minmax(0, 500px); gap: clamp(28px, 6vw, 110px); align-items: center; overflow: hidden; background: radial-gradient(circle at 78% 56%, var(--a) min(46vw, 640px), transparent calc(min(46vw, 640px) + 1px)); }
+.hero p { max-width: 25em; margin: 28px 0; font-size: 1.1em; }
+.bean { position: absolute; width: var(--w); left: var(--x); top: var(--y); pointer-events: none; transition: translate .5s ease-out; animation: bob 5s ease-in-out infinite alternate; animation-delay: var(--t); } @keyframes bob { to { transform: translateY(-16px) rotate(24deg); } }
+.kiosk { position: relative; z-index: 2; border-radius: 34px; background: #161616; padding: 14px; box-shadow: 0 40px 70px rgb(80 40 0 / .4); transform: perspective(1400px) rotateY(var(--ry, -9deg)) rotateX(var(--rx, 2deg)); transition: transform .3s ease-out; }
+.kiosk > div { background: #fff; border-radius: 22px; overflow: hidden; }
+.kiosk .top { background: var(--dg); color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 16px 22px; font: 800 26px/1 var(--slab); } .kiosk .top span { font: 600 15px "Plus Jakarta Sans"; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 12px; }
+.grid button { border-radius: 16px; background: #f7f3ea; padding: 12px 8px; text-align: center; font-size: 14px; font-weight: 700; line-height: 1.2; min-height: 148px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; transition: background .15s; } .grid button:hover { background: #ffe9bd; } .grid button[aria-pressed=true] { background: var(--a); } .grid img { height: 78px; object-fit: contain; } .grid i { font-style: normal; font-weight: 600; } 
+.sweet { display: flex; gap: 6px; align-items: center; padding: 0 14px; font-size: 14px; font-weight: 600; } .sweet button { flex: 1; min-height: 44px; border-radius: 12px; background: #f7f3ea; font-weight: 700; } .sweet button[aria-pressed=true] { background: var(--dg); color: #fff; }
+.kiosk .pay { width: calc(100% - 24px); margin: 12px; border-radius: 16px; min-height: 60px; background: var(--g); background: #3a7a34; font-size: 18px; }
+/* Relay */
+.relay { background: var(--dg); color: #fff; overflow: hidden; } .relay em { color: var(--a); }
+.relay .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px; } .relay .btn { background: var(--a); color: var(--k); } .relay .btn:hover { background: #fff; }
+.line { position: relative; margin-top: clamp(48px, 6vw, 90px); display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(14px, 2vw, 32px); }
+.line .tube { position: absolute; left: calc(-1 * var(--gut)); top: 0; width: calc(100% + 2 * var(--gut)); height: 100%; overflow: visible; max-width: none; } .line .tube path { fill: none; stroke: #346b2d; stroke-width: 26; stroke-linecap: round; } .line .tube .hot { stroke: var(--a); stroke-width: 6; }
+.st { position: relative; } .st:nth-of-type(even) { margin-top: 90px; }
+.dev { height: 270px; border-radius: 20px; background: #0f1a0d; border: 8px solid #0b130a; padding: 14px; transition: transform .4s cubic-bezier(.2, 1.4, .4, 1), box-shadow .4s; display: grid; align-content: center; justify-items: center; gap: 8px; text-align: center; overflow: hidden; color: var(--k); background: #fff; }
+.st.on .dev { transform: translateY(-12px) scale(1.04); box-shadow: 0 0 0 6px var(--a), 0 26px 50px rgb(0 0 0 / .4); }
+.dev img { height: 110px; } .dev b { font: 900 1.5em/1 var(--slab); } .dev .big { font-size: clamp(60px, 5.6vw, 92px); } .dev.d { background: #0f1a0d; color: #d4ffcb; } .dev.r { background: #2f7a3b; color: #fff; } .dev.y { background: var(--a); } .dev svg { position: static; width: 150px; height: auto; border-radius: 8px; }
+.st h3 { margin-top: 24px; font-size: 1.2em; } .st > p { font-size: .95em; opacity: .9; }
+.cap { position: absolute; left: 0; top: 0; width: 92px; height: 92px; margin: -46px; border-radius: 50%; background: var(--a); display: grid; place-items: center; z-index: 3; opacity: 0; pointer-events: none; box-shadow: 0 10px 24px rgb(0 0 0 / .4); } .cap img { width: 74%; height: 80%; object-fit: contain; }
+/* Founder */
+.story { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 7vw, 120px); align-items: center; } .story img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 12%; border-radius: 50%; } .story p { max-width: 28em; margin-top: 24px; }
+/* App */
+.app { background: var(--a); padding-block: 0; display: grid; grid-template-columns: 1fr auto 1fr; gap: clamp(28px, 5vw, 90px); align-items: center; overflow: hidden; } .app > div { padding-block: 100px; } .app em { color: #7a2f0c; } .app .tk-phone { margin: 0; } .app [data-phone] { font-size: clamp(15px, 1.4vw, 21px); padding: 80px 0 0; margin-bottom: -150px; } .app p { margin: 20px 0 24px; max-width: 24em; } .get { display: flex; flex-wrap: wrap; gap: 12px; } .app .qr { width: 190px; justify-self: end; padding: 0; text-align: center; font-weight: 700; } .app .qr div { border-radius: 18px; overflow: hidden; margin-bottom: 12px; }
+/* Shop */
+.shop { background: var(--c, #93701f); color: #fff; transition: background .5s; overflow: hidden; display: grid; grid-template-columns: 1fr 1.25fr; gap: 40px; align-items: center; padding-bottom: 0; } .shop em { color: #ffd98b; } .shop > div:first-child { padding-bottom: 100px; } .shop h3 { font: 800 1.9em/1 var(--slab); margin-top: 36px; } .shop p { margin: 10px 0 24px; max-width: 24em; } .shop b { font: 900 2.2em/1 var(--slab); display: block; margin-bottom: 24px; } .shop .btn { background: #fff; color: var(--k); } .shop .btn:hover { background: var(--a); }
+.fan { position: relative; height: clamp(420px, 44vw, 660px); } .fan button { position: absolute; left: 50%; bottom: -70px; width: clamp(170px, 20vw, 310px); margin-left: calc(clamp(170px, 20vw, 310px) / -2); transform-origin: 50% 120%; transition: transform .55s cubic-bezier(.2, 1.1, .3, 1), filter .4s; transform: translateX(calc(var(--o) * 46%)) rotate(calc(var(--o) * 7deg)) scale(.8); filter: drop-shadow(0 10px 20px rgb(0 0 0 / .4)) brightness(.8); } .fan button:hover { filter: none; } .fan button.on { transform: translateX(calc(var(--o) * 46%)) translateY(-70px); z-index: 4; filter: drop-shadow(0 24px 30px rgb(0 0 0 / .45)); }
+/* Outlets */
+.outs ul { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 44px; } .outs li a { display: block; padding: 14px 26px 16px; border-radius: 99px; background: #fff; border: 2px solid var(--dg); text-decoration: none; transition: background .15s, color .15s; } .outs li a:hover { background: var(--dg); color: #fff; } .outs b { font: 900 clamp(24px, 2.2vw, 36px)/1 var(--slab); margin-right: 10px; }
+footer { background: var(--dg); color: #fff; padding: 44px var(--gut) 84px; display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; } footer a { margin-left: 20px; display: inline-block; padding: 6px 0; }
+@media (max-width: 900px) {
+  .hide-s, .bean { display: none; } .fan button { transform: translateX(calc(var(--o) * 26%)) rotate(calc(var(--o) * 7deg)) scale(.8); } .fan button.on { transform: translateX(calc(var(--o) * 26%)) translateY(-50px); } .hero, .story, .app, .shop { grid-template-columns: minmax(0, 1fr); } .hero { min-height: 0; padding-top: 136px; background: radial-gradient(circle at 50% 75%, var(--a) 70vw, transparent calc(70vw + 1px)); } .kiosk { transform: none; } .grid button { min-height: 136px; font-size: 13px; }
+  .line { grid-template-columns: 1fr; gap: 28px; } .line .tube { display: none; } .st, .st:nth-of-type(even) { margin: 0; display: grid; grid-template-columns: 140px 1fr; gap: 4px 20px; align-items: center; } .dev { height: 150px; grid-row: span 2; border-width: 5px; padding: 6px; font-size: 12px; } .dev img { height: 64px; } .dev svg { width: 96px; } .dev .big { font-size: 46px; } .st h3 { margin: 0; align-self: end; } .st > p { align-self: start; }
+  .app > div { padding-block: 80px 0; } .app [data-phone] { padding-top: 0; justify-self: center; } .app .qr { display: none; } .shop > div:first-child { padding-bottom: 0; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<header><a class="logo" href="#top" aria-label="Thong Kee, back to top"><img src="images/logo.webp" alt=""></a><a class="hide-s" data-link="menu">Menu</a><a class="hide-s" href="#shop">Shop</a><a class="hide-s" href="#outlets">Outlets</a><a class="btn" href="#app">Get the app</a></header>
+<main id="top">
+<section class="hero" id="hero">
+  <div><h1>Hello <em>boss,</em> eat&nbsp;what?</h1><p>Your kopitiam since 1988, now with buttons. Go on, press something.</p><a class="btn" data-link="web">Order for real</a></div>
+  <div class="kiosk" id="kiosk"><div><div class="top">Pick one <span>Try the kiosk</span></div><div class="grid" id="grid" role="group" aria-label="Dish"></div><div class="sweet" id="sweet" role="group" aria-label="Sweetness"><span>Sweet</span></div><button class="btn pay" id="pay" type="button"></button></div></div>
+</section>
+<section class="relay" id="relay"><div class="head"><h2>One order, <em>five</em> screens</h2><button class="btn" id="again" type="button">Send it again</button></div>
+  <div class="line" id="line"><svg class="tube" aria-hidden="true"><path id="tube"/><path class="hot" id="hot"/></svg><div class="cap" id="cap" aria-hidden="true"><img alt="" src="images/cup.webp"></div>
+    <div class="st"><div class="dev"><img data-dish alt="" src="images/cup.webp"><b data-name>TK 1+1</b><span data-sweet></span></div><h3>Kiosk</h3><p>Tap, choose, pay.</p></div>
+    <div class="st"><div class="dev"><span data-qr="#1f4d1a"></span></div><h3>Table QR</h3><p>Already sitting? Scan and order there.</p></div>
+    <div class="st"><div class="dev d"><span>Queue</span><b class="big" data-no>88</b><span data-name>TK 1+1</span></div><h3>Queue system</h3><p>Everyone gets a fair number.</p></div>
+    <div class="st"><div class="dev r"><span>Ready</span><b class="big" data-no>88</b><span>Please collect</span></div><h3>Order display</h3><p>Your number lights up when it’s done.</p></div>
+    <div class="st"><div class="dev y"><img data-dish alt="" src="images/cup.webp"><b data-name>TK 1+1</b><b data-price>RM5.70</b></div><h3>Menu screens</h3><p>And your dish makes the next person hungry.</p></div>
+  </div></section>
+<section class="story"><img loading="lazy" src="images/founder.webp" alt="Wong Mun Thong, founder of Thong Kee"><div><h2>The <em>boss</em> behind the buttons</h2><p>Wong Mun Thong mixed Hainan coffee with tea and called it 1+1. He has been at it for more than 30 years.</p><p>The kiosk is new. The kopi isn’t.</p></div></section>
+<section class="app" id="app"><div><h2>Kopitiam in your <em>pocket</em></h2><p>Pick up or get it delivered, and collect points on the way.</p><div class="get" data-stores></div></div><div data-phone></div><div class="qr"><div data-qr="#3a1f08"></div>Scan to order</div></section>
+<section class="shop" id="shop"><div><h2>Take the <em>kopi</em> home</h2><div aria-live="polite"><h3 id="pn"></h3><p id="pt"></p><b id="pp"></b></div><a class="btn" data-link="shop">Buy at the shop</a></div><div class="fan" id="fan"></div></section>
+<section class="outs" id="outlets"><h2>Thirteen shops, come <em>lah</em></h2><ul id="outs"></ul></section>
+</main>
+<footer><p>Thong Kee Malaysia Kopitiam, since 1988</p><p><a data-link="ig">Instagram</a><a data-link="fb">Facebook</a><a data-link="shop">Shop</a></p></footer>
+<script src="lib/tk.js"></script>
+<script>
+const $ = (id) => document.getElementById(id), all = (q) => [...document.querySelectorAll(q)];
+// Beans drift with the pointer
+[[46, 14, 54], [4, 84, 70], [38, 88, 46], [94, 12, 64], [53, 60, 38], [95, 88, 58]].forEach(([x, y, w], i) => { const b = new Image(); b.src = `${TK.img}bean-${i + 1}.webp`; b.alt = ''; b.className = 'bean'; b.style.cssText = `--x:${x}%;--y:${y}%;--w:${w}px;--t:${-i}s`; $('hero').append(b); });
+if (!TK.still) $('hero').addEventListener('pointermove', (e) => { const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5; all('.bean').forEach((b, i) => { b.style.translate = `${x * (i + 1) * -14}px ${y * (i + 1) * -14}px`; }); $('kiosk').style.setProperty('--ry', `${-9 + x * 14}deg`); $('kiosk').style.setProperty('--rx', `${2 - y * 8}deg`); });
+// Kiosk
+let dish = TK.menu[0], sweet = '100%', no = 88; const drinks = ['cup', 'lemon-tea'];
+$('grid').innerHTML = TK.menu.slice(0, 6).map((m, i) => `<button type="button" data-i="${i}"><img src="${TK.img}${m.pic}.webp" alt=""><span>${m.name}</span><i>RM${m.price}</i></button>`).join('');
+$('sweet').innerHTML += ['100%', '50%', '25%', '0%'].map((s) => `<button type="button">${s}</button>`).join('');
+const draw = () => { const d = drinks.includes(dish.pic); all('#grid button').forEach((b) => b.setAttribute('aria-pressed', TK.menu[b.dataset.i] === dish)); all('#sweet button').forEach((b) => { b.setAttribute('aria-pressed', d && b.textContent === sweet); b.disabled = !d; }); $('sweet').style.opacity = d ? 1 : .35; $('pay').textContent = `Send to kitchen, RM${dish.price}`;
+  all('[data-dish], #cap img').forEach((i) => { i.src = `${TK.img}${dish.pic}.webp`; }); all('[data-name]').forEach((n) => { n.textContent = dish.name; }); all('[data-price]').forEach((n) => { n.textContent = 'RM' + dish.price; }); all('[data-sweet]').forEach((n) => { n.textContent = d ? sweet + ' sweet' : ''; }); all('[data-no]').forEach((n) => { n.textContent = no; }); };
+$('grid').onclick = (e) => { const b = e.target.closest('button'); if (b) { dish = TK.menu[b.dataset.i]; draw(); } }; $('sweet').onclick = (e) => { if (e.target.matches('button')) { sweet = e.target.textContent; draw(); } };
+// Relay: one capsule runs the tube, lighting each screen it passes
+const sts = all('.st'), tube = $('tube'), hot = $('hot'), cap = $('cap'); let raf;
+const shape = () => { const w = $('line').clientWidth, g = parseFloat(getComputedStyle($('relay')).paddingLeft), pts = sts.map((s) => [s.offsetLeft + s.offsetWidth / 2 + g, s.offsetTop + 135]); let d = `M${-60} ${pts[0][1]}`, px = -60, py = pts[0][1]; for (const [x, y] of [...pts, [w + 2 * g + 60, pts[4][1]]]) { const m = (px + x) / 2; d += ` C${m} ${py} ${m} ${y} ${x} ${y}`; px = x; py = y; } tube.setAttribute('d', d); hot.setAttribute('d', d); const L = tube.getTotalLength(); hot.style.strokeDasharray = L; hot.style.strokeDashoffset = L; };
+const run = () => { cancelAnimationFrame(raf); no = no >= 99 ? 80 : no + 1; draw(); sts.forEach((s) => s.classList.remove('on')); if (TK.still) { sts.forEach((s) => s.classList.add('on')); return; }
+  const wide = getComputedStyle(tube.parentNode).display !== 'none', L = wide ? tube.getTotalLength() : 1, g = parseFloat(getComputedStyle($('relay')).paddingLeft), t0 = performance.now(), T = 6500; const go = (now) => { const p = Math.min(1, Math.max(0, (now - t0) / T)); let at = p * 5.2 - .4; if (wide) { const q = tube.getPointAtLength(p * L); cap.style.opacity = p > .01 && p < .99 ? 1 : 0; cap.style.transform = `translate(${q.x - g}px, ${q.y}px) rotate(${Math.sin(p * 40) * 12}deg)`; hot.style.strokeDashoffset = L * (1 - p); sts.forEach((s) => { const c = s.offsetLeft + s.offsetWidth / 2; s.classList.toggle('on', Math.abs(q.x - g - c) < s.offsetWidth * .5); }); } else sts.forEach((s, i) => s.classList.toggle('on', Math.floor(at) === i)); if (p < 1) raf = requestAnimationFrame(go); else { hot.style.strokeDashoffset = L; sts.forEach((s) => s.classList.remove('on')); } }; raf = requestAnimationFrame(go); };
+// The picked dish flies off the kiosk, then the relay starts
+$('pay').onclick = () => { const im = document.querySelector('#grid [aria-pressed=true] img'), r = im.getBoundingClientRect(); if (!TK.still) { const c = im.cloneNode(); c.style.cssText = `position:fixed;z-index:50;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;object-fit:contain`; document.body.append(c); c.animate([{ transform: 'none' }, { transform: 'translateY(-90px) scale(1.7) rotate(-12deg)', offset: .35 }, { transform: `translate(${-r.left}px, ${innerHeight - r.top + 100}px) scale(1.2) rotate(40deg)` }], { duration: 850, easing: 'ease-in' }).onfinish = () => c.remove(); } setTimeout(() => { $('relay').scrollIntoView(); seen = true; setTimeout(run, 600); }, TK.still ? 0 : 500); };
+$('again').onclick = run; let seen = false; new IntersectionObserver((e) => { if (e[0].isIntersecting && !seen) { seen = true; run(); } }, { threshold: .3 }).observe($('line'));
+draw(); addEventListener('load', shape); addEventListener('resize', shape);
+// Shop fan
+$('fan').innerHTML = TK.packs.map((p, i) => `<button type="button" style="--o:${i - 1.5}" aria-label="${p.name}"><img src="${TK.img}pack-${p.id}.webp" alt=""></button>`).join(''); const pack = (i) => { const p = TK.packs[i]; [...$('fan').children].forEach((b, k) => { b.classList.toggle('on', k === i); b.setAttribute('aria-pressed', k === i); }); $('shop').style.setProperty('--c', p.color); $('pn').textContent = `${p.name}, ${p.kind}`; $('pt').textContent = p.text; $('pp').textContent = 'RM' + p.price; }; [...$('fan').children].forEach((b, i) => { b.onclick = () => pack(i); }); pack(0);
+$('outs').innerHTML = TK.outlets.map((o) => `<li><a target="_blank" rel="noopener" href="${o.url}"><b>${o.name}</b>${o.area}</a></li>`).join('');
+</script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en-MY">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Thong Kee Kopitiam | Ask Ah Kee</title>
+<!-- Address of agent/server.mjs. Empty means built-in answers only. -->
+<meta name="tk-agent" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;600;700;800;900&display=swap">
+<link rel="stylesheet" href="lib/tk.css">
+<style>
+:root { --sky: #d9ecee; --blue: #1b3699; --ink: #101f5c; --red: #d93a26; --white: #fdfefb; --gut: clamp(20px, 4.4vw, 76px); }
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--sky); color: var(--ink); font: 400 clamp(17px, 1.25vw, 20px)/1.45 Gabarito, system-ui, sans-serif; overflow-x: clip; }
+h1, h2 { font-weight: 900; line-height: .93; letter-spacing: -.03em; text-wrap: balance; }
+h1 { font-size: clamp(44px, 5.4vw, 92px); } h2 { font-size: clamp(44px, 6vw, 100px); } h3 { font-size: 1.35em; font-weight: 800; line-height: 1.15; }
+a { color: inherit; text-underline-offset: 4px; } ul { list-style: none; padding: 0; } img, canvas { display: block; max-width: 100%; } button, input { font: inherit; color: inherit; } button { cursor: pointer; border: 0; background: none; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 24px; border-radius: 16px; background: var(--red); color: #fff; font-weight: 700; text-decoration: none; transition: background .15s; } .btn:hover { background: #b32b1a; }
+section { padding: clamp(80px, 9.5vw, 148px) var(--gut); position: relative; }
+/* Hero: Ah Kee on the left, the talk on the right */
+.hero { height: max(660px, 100svh); padding: 14px var(--gut) clamp(18px, 2.4vw, 36px); display: grid; grid-template: auto 1fr / minmax(0, 1fr) minmax(0, 1.02fr); gap: 10px clamp(20px, 4vw, 72px); }
+header { grid-column: 1 / -1; display: flex; align-items: center; gap: clamp(14px, 2.4vw, 36px); font-weight: 600; } header .logo { margin-right: auto; } header img { width: 88px; } header a:not(.btn) { text-decoration: none; padding: 10px 0; } header a:not(.btn):hover { text-decoration: underline; } header .btn { min-height: 44px; padding: 0 18px; }
+.who { min-height: 0; display: flex; flex-direction: column; padding-bottom: 46px; }
+#dots { flex: 1; min-height: 0; width: 100%; }
+.who p { margin-top: 14px; max-width: 26em; }
+/* Chat: an enamel tray */
+.seat { min-height: 0; display: grid; }
+.chat { min-height: 0; display: flex; flex-direction: column; background: var(--white); border: 7px solid var(--blue); border-radius: 38px; overflow: hidden; }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 12px 12px 24px; font-weight: 700; } .bar div { display: flex; gap: 4px; } .bar button { min-height: 44px; padding: 0 14px; border-radius: 14px; font-weight: 600; font-size: 16px; } .bar button:hover { background: var(--sky); } .bar [aria-pressed=true] { background: var(--blue); color: #fff; } #shut { display: none; }
+.log { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 10px 24px 18px; display: flex; flex-direction: column; gap: 14px; }
+.msg { max-width: 88%; align-self: flex-start; } .msg.me { align-self: flex-end; background: var(--blue); color: #fff; padding: 10px 18px 12px; border-radius: 22px 22px 6px 22px; overflow-wrap: anywhere; }
+.msg.him > p { font-size: 1.14em; font-weight: 500; text-wrap: pretty; } .msg.him { animation: rise .3s ease-out; } @keyframes rise { from { transform: translateY(10px); } }
+.msg.wait > p::after { content: "Brewing"; opacity: .7; animation: dots 1s steps(1) infinite; } @keyframes dots { 33% { content: "Brewing."; } 66% { content: "Brewing.."; } }
+.cards { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; } .cards a { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 8px 18px 8px 12px; border-radius: 18px; background: var(--sky); text-decoration: none; font-weight: 700; line-height: 1.2; transition: background .15s; } .cards a:hover { background: #bfdfe3; } .cards img { width: 48px; height: 48px; object-fit: contain; } .cards small { display: block; font-weight: 500; font-size: .85em; }
+.chips { display: flex; gap: 8px; padding: 4px 18px 12px; overflow-x: auto; scrollbar-width: none; } .chips button { flex: none; min-height: 44px; padding: 0 16px; border-radius: 14px; border: 2px solid var(--blue); font-weight: 600; font-size: 16px; transition: background .15s, color .15s; } .chips button:hover { background: var(--blue); color: #fff; }
+form { display: flex; gap: 8px; padding: 0 14px; } form input { flex: 1; min-width: 0; min-height: 56px; padding: 0 20px; border: 0; border-radius: 20px; background: var(--sky); font-size: 18px; } form input::placeholder { color: #4b5a8c; opacity: 1; }
+.note { padding: 8px 24px 12px; font-size: 14px; color: #43518a; }
+/* Docked, once you scroll past the hero */
+#call { position: fixed; z-index: 20; right: 18px; bottom: 18px; box-shadow: 0 8px 26px rgb(16 31 92 / .35); padding-left: 10px; gap: 10px; background: var(--red); translate: 0 120px; visibility: hidden; transition: translate .35s cubic-bezier(.2, 1.2, .4, 1), visibility .35s; min-height: 60px; } #call.up { translate: 0; visibility: visible; } #call span { width: 42px; height: 42px; border-radius: 12px; background: #fff url(images/mascot.jpg) 50% 34%/150%; }
+.dock .chat { position: fixed; z-index: 30; right: 18px; bottom: 18px; width: min(440px, calc(100vw - 24px)); height: min(680px, calc(100svh - 36px)); box-shadow: 0 20px 70px rgb(16 31 92 / .45); } .dock #shut { display: block; }
+/* Sections */
+.mach { background: var(--blue); color: #fff; } .mach ul { display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 60px; gap: 12px; } .mach li button { width: 100%; height: 100%; min-height: 240px; text-align: left; padding: 24px; border-radius: 28px; border: 5px solid #6f87dd; display: flex; flex-direction: column; justify-content: space-between; gap: 20px; transition: background .2s, color .2s; } .mach li button:hover { background: var(--white); color: var(--ink); } .mach h3 { font-size: clamp(24px, 2vw, 34px); } .mach span { text-decoration: underline; text-underline-offset: 4px; }
+.shop { background: var(--white); } .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px; } .packs { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(14px, 2.4vw, 40px); margin-top: 60px; } .packs a { text-decoration: none; } .packs img { width: 84%; margin: 0 auto 22px; filter: drop-shadow(0 20px 18px rgb(16 31 92 / .25)); transition: transform .35s cubic-bezier(.2, .8, .2, 1); } .packs a:hover img { transform: translateY(-10px) rotate(-2deg); } .packs b { font-size: 1.3em; color: var(--red); } .plain { min-height: 52px; font-weight: 700; text-decoration: underline; text-underline-offset: 5px; }
+.app { background: var(--red); color: #fff; display: grid; grid-template-columns: 1.2fr auto; gap: clamp(32px, 8vw, 140px); align-items: center; padding-block: 0; overflow: hidden; } .app > div:first-child { padding-block: 100px; } .app p { margin: 22px 0 26px; max-width: 26em; } .app [data-phone] { font-size: clamp(15px, 1.5vw, 23px); align-self: end; margin: 70px 5vw -9em 0; } .get { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.story { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(32px, 6vw, 110px); align-items: center; } .story img { border-radius: 38px; border: 7px solid var(--blue); width: 100%; aspect-ratio: 1.1; object-fit: cover; object-position: 50% 40%; } .story p { margin: 22px 0; max-width: 28em; }
+.outs { background: var(--white); } .outs ul { columns: 3; column-gap: clamp(24px, 4vw, 70px); margin-top: 52px; } .outs li { break-inside: avoid; } .outs li a { display: block; padding: 10px 0 16px; text-decoration: none; line-height: 1.2; } .outs b { display: block; font-size: clamp(28px, 2.8vw, 46px); font-weight: 900; letter-spacing: -.02em; line-height: 1.05; } .outs a:hover b { color: var(--red); }
+footer { background: var(--ink); color: #fff; padding: 44px var(--gut) 96px; display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; } footer a { margin-right: 20px; display: inline-block; padding: 6px 0; }
+@media (max-width: 860px) {
+  .hide-s { display: none; }
+  /* Phone: Ah Kee up top, the chat gets the rest. The next section peeks, so people know to scroll. */
+  .hero { height: calc(100svh - 34px); min-height: 520px; padding: 6px 12px 14px; gap: 0; grid-template: auto auto minmax(0, 1fr) / minmax(0, 1fr); }
+  header { padding: 0 4px; } header img { width: 56px; } header .btn { font-size: 16px; padding: 0 16px; border-radius: 14px; }
+  .who { display: grid; grid-template: 1fr auto auto 1fr / clamp(96px, 34vw, 170px) 1fr; column-gap: 14px; padding: 0 4px; height: clamp(104px, 17svh, 160px); } #dots { grid-row: 1 / -1; height: 100%; } h1 { grid-area: 2 / 2; font-size: clamp(32px, 9.6vw, 52px); } .who p { grid-area: 3 / 2; margin-top: 4px; font-size: 16px; line-height: 1.25; }
+  .chat { border-width: 4px; border-radius: 26px; } .seat .bar { display: none; }
+  .log { padding: 16px 14px 10px; gap: 12px; overscroll-behavior: auto; } .msg.him { max-width: 100%; } .msg.him > p { font-size: 18px; line-height: 1.35; } .msg.me { font-size: 17px; padding: 8px 15px 9px; }
+  .cards { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -14px; padding-inline: 14px; scroll-padding: 14px; scroll-snap-type: x proximity; } .cards a { flex: none; max-width: 230px; scroll-snap-align: start; font-size: 16px; min-height: 60px; } .cards img { width: 42px; height: 42px; }
+  .chips { padding: 4px 12px 10px; } .chips button { padding: 0 14px; }
+  form { padding: 0 10px; } form input { padding: 0 16px; min-height: 52px; } form .btn { padding: 0 18px; } .note { padding: 6px 14px 9px; font-size: 13px; line-height: 1.3; }
+  /* Opened further down the page: full screen, and it shrinks with the keyboard */
+  .dock .chat { inset: var(--top, 0) 0 auto; width: 100%; height: var(--tall, 100dvh); border: 0; border-radius: 0; padding-bottom: env(safe-area-inset-bottom); } .dock .bar { padding: 8px 8px 8px 16px; background: var(--sky); } .dock .log { overscroll-behavior: contain; } .dock #shut { background: var(--blue); color: #fff; } html:has(.dock) { overflow: hidden; }
+  #call { right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); }
+  .tk-switch { position: static; width: max-content; margin: 14px auto calc(92px + env(safe-area-inset-bottom)); } body { background: linear-gradient(var(--sky) 60%, #fff 0); }
+  section { padding-block: 72px; } h2 { font-size: clamp(38px, 10.5vw, 60px); } .mach ul, .packs, .outs ul { margin-top: 34px; }
+  .mach ul { grid-template-columns: 1fr; gap: 10px; } .mach li button { min-height: 72px; padding: 14px 18px; border-width: 3px; border-radius: 20px; gap: 2px; justify-content: center; } .mach h3 { font-size: 22px; } .mach span { font-size: 16px; }
+  .packs { grid-template-columns: 1fr 1fr; gap: 34px 14px; } .packs h3 { font-size: 19px; } .packs p { font-size: 16px; } .head .btn { width: 100%; }
+  .app, .story { grid-template-columns: minmax(0, 1fr); } .app > div:first-child { padding-block: 72px 0; } .app [data-phone] { margin: 0 auto -9em; } .story img { border-width: 5px; border-radius: 28px; }
+  .outs ul { columns: 1; } .outs li a { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 13px 0; border-bottom: 2px solid var(--sky); } .outs b { font-size: 25px; flex: none; } .outs li a { text-align: right; font-size: 16px; } footer { padding-bottom: 32px; }
+}
+@media (max-width: 350px) { .who p { display: none; } }
+@media (max-width: 860px) and (max-height: 480px) { .hero { position: relative; height: calc(100svh - 10px); min-height: 330px; padding-bottom: 8px; grid-template-rows: auto minmax(0, 1fr); } .who { position: absolute; top: 2px; left: 84px; height: 60px; grid-template-columns: 60px 1fr; } .who p { display: none; } h1 { font-size: 30px; } .chat { grid-row: 2; } .log { padding-block: 10px 6px; } .chips { padding-block: 2px 6px; } .note { padding-block: 3px 5px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; transition: none !important; } .msg.wait > p::after { content: "Brewing"; } }
+</style>
+</head>
+<body>
+<main id="top">
+<section class="hero" id="hero">
+  <header><a class="logo" href="#top" aria-label="Thong Kee, back to top"><img src="images/logo.webp" alt=""></a><a class="hide-s" data-link="menu">Menu</a><a class="hide-s" href="#shop">Shop</a><a class="hide-s" href="#outlets">Outlets</a><a class="btn" href="#app">Get the app</a></header>
+  <div class="who"><canvas id="dots" role="img" aria-label="Ah Kee, drawn in dots"></canvas><h1>Ask Ah Kee.</h1><p>He’s an AI. He knows the menu, the app and all 13 outlets.</p></div>
+  <div class="seat" id="seat"><div class="chat" id="chat"><div class="bar"><span>Ah Kee</span><div><button id="voice" type="button" aria-pressed="false">Read aloud</button><button id="shut" type="button">Close</button></div></div>
+    <div class="log" id="log" role="log" aria-label="Conversation" tabindex="0"></div><div class="chips" id="chips"></div>
+    <form id="form"><input id="q" maxlength="500" autocomplete="off" placeholder="Ask about Thong Kee" enterkeyhint="send" aria-label="Your question"><button class="btn" type="submit">Ask</button></form><p class="note" id="note"></p></div></div>
+</section>
+<section class="mach"><h2>The shop got smart. He explains&nbsp;it.</h2><ul id="mach"></ul></section>
+<section class="shop" id="shop"><div class="head"><h2>Kopi that goes home with&nbsp;you</h2><a class="btn" data-link="shop">Go to the shop</a></div><div class="packs" id="packs"></div><p style="margin-top:36px"><button class="plain" type="button" data-ask="Which kopi pack should I buy for home?">Can’t decide? Ask Ah Kee</button></p></section>
+<section class="app" id="app"><div><h2>Skip the talking, just&nbsp;order</h2><p>Pick up or delivery, with points to collect. All in the app.</p><div class="get"><span data-stores style="display:contents"></span><a data-link="web">or use your browser</a></div></div><div data-phone></div></section>
+<section class="story"><img loading="lazy" src="images/counter-sm.webp" alt="Wong Mun Thong pulling tea behind his counter"><div><h2>The man behind the&nbsp;kopi</h2><p>Wong Mun Thong mixed Hainan coffee with tea and called it 1+1. Thong Kee has been pouring since 1988.</p><button class="plain" type="button" data-ask="Tell me about the founder">Ask about the founder</button></div></section>
+<section class="outs" id="outlets"><div class="head"><h2>Or come talk to a human</h2><button class="plain" type="button" data-ask="Which outlet is nearest to me?">Find one near me</button></div><ul id="outs"></ul></section>
+</main>
+<footer><p>Thong Kee Malaysia Kopitiam, since 1988</p><p><a data-link="ig">Instagram</a><a data-link="fb">Facebook</a><a data-link="shop">Shop</a></p></footer>
+<button class="btn" id="call" type="button"><span aria-hidden="true"></span>Ask Ah Kee</button>
+<script src="lib/tk.js"></script>
+<script type="module">
+import { answer, menu, packs, outlets } from './agent/knowledge.mjs';
+const $ = (id) => document.getElementById(id), rm = (n) => 'RM' + n.toFixed(2), wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
+$('mach').innerHTML = [['Kiosk', 'How do I use the kiosk?'], ['Table QR', 'How does table QR work?'], ['Queue numbers', 'How do queue numbers work?'], ['Order display', 'What is the order display?'], ['App points', 'How do I earn points?']].map(([n, q]) => `<li><button type="button" data-ask="${q}"><h3>${n}</h3><span>${q}</span></button></li>`).join('');
+$('packs').innerHTML = TK.packs.map((p) => `<a href="${TK.links.shop}" target="_blank" rel="noopener"><img loading="lazy" src="${TK.img}pack-${p.id}.webp" alt=""><h3>${p.name}</h3><p>${p.text}</p><b>RM${p.price}</b></a>`).join('');
+$('outs').innerHTML = TK.outlets.map((o) => `<li><a href="${o.url}" target="_blank" rel="noopener"><b>${o.name}</b>${o.area}</a></li>`).join('');
+
+// ---- Ah Kee: a few thousand dots that rearrange into whatever he's talking about ----
+const cv = $('dots'), g = cv.getContext('2d'), N = 78, shapes = {}, P = []; let W, H, S, mood = 'idle', shape = 'face', back;
+const sample = (draw, cut) => { const c = document.createElement('canvas'); c.width = c.height = N; const x = c.getContext('2d', { willReadFrequently: true }); x.imageSmoothingQuality = 'high'; draw(x); const d = x.getImageData(0, 0, N, N).data;
+  if (cut) { const go = [0, N - 1, N * (N - 1), N * N - 1], seen = new Uint8Array(N * N); while (go.length) { const i = go.pop(); if (seen[i]) continue; seen[i] = 1; if (Math.min(d[i * 4], d[i * 4 + 1], d[i * 4 + 2]) < 225) continue; d[i * 4 + 3] = 0; const a = i % N; if (a) go.push(i - 1); if (a < N - 1) go.push(i + 1); if (i >= N) go.push(i - N); if (i < N * (N - 1)) go.push(i + N); } }
+  const out = []; for (let i = 0; i < N * N; i++) if (d[i * 4 + 3] > 120) out.push({ x: (i % N + .5) / N, y: (Math.floor(i / N) + .5) / N, c: `rgb(${d[i * 4]},${d[i * 4 + 1]},${d[i * 4 + 2]})`, k: Math.random() }); return out.sort((a, b) => a.k - b.k); };
+const picture = (name, file, zoom, cut) => new Promise((ok) => { const im = new Image(); im.onload = () => { shapes[name] = sample((x) => { const k = N * zoom / Math.max(im.width, im.height); x.drawImage(im, (N - im.width * k) / 2, (N - im.height * k) / 2, im.width * k, im.height * k); }, cut); ok(); }; im.onerror = ok; im.src = TK.img + file; });
+shapes.qr = sample((x) => { x.fillStyle = '#1b3699'; TK.qr.forEach((r, y) => [...r].forEach((v, a) => v === '1' && x.fillRect(10 + a * 2, 10 + y * 2, 2, 2))); });
+shapes.pin = sample((x) => { x.fillStyle = '#d93a26'; x.beginPath(); x.arc(39, 28, 23, Math.PI * .86, Math.PI * .14); x.lineTo(39, 74); x.fill(); x.globalCompositeOperation = 'destination-out'; x.beginPath(); x.arc(39, 28, 9, 0, 7); x.fill(); });
+const pose = (name) => { if (!shapes[name]) return; shape = name; const s = shapes[name]; while (P.length < s.length) P.push({ x: Math.random(), y: Math.random(), vx: 0, vy: 0, r: 0, c: '#1b3699', a: Math.random() * 6.28, o: .16 + Math.random() * .3 }); P.forEach((p, i) => { p.t = s[i]; if (s[i]) p.c = s[i].c; }); };
+const fit = () => { const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio, 2); W = cv.width = Math.round(r.width * d); H = cv.height = Math.round(r.height * d); S = Math.min(W, H) * 1.04; };
+const draw = (ms) => { if (cv.getBoundingClientRect().bottom > 0 && !document.hidden) { const t = ms / 1000, ox = (W - S) / 2, oy = (H - S) / 2, talk = mood === 'talk' && shape === 'face', blink = shape === 'face' && t % 4.2 < .13; g.clearRect(0, 0, W, H);
+  P.forEach((p, i) => { let x, y, R = 0; if (mood === 'think') { const a = p.a + t * (1.4 + p.o * 3), q = p.o * (1 + Math.sin(t * 2 + i) * .06); x = .5 + Math.cos(a) * q; y = .5 + Math.sin(a) * q * .8; R = p.t ? .4 : 0; } else if (p.t) { x = p.t.x; y = p.t.y; R = .5; if (talk && x > .42 && x < .64 && y > .52 && y < .68) y += (y - .53) * Math.abs(Math.sin(t * 11)) * .42; if (blink && y > .41 && y < .465 && ((x > .37 && x < .47) || (x > .59 && x < .69))) R = .12; } else { x = p.x; y = p.y; }
+    if (TK.still) { p.x = x; p.y = y; p.r = R; } else { p.vx = (p.vx + (x - p.x) * .055) * .78; p.vy = (p.vy + (y - p.y) * .055) * .78; p.x += p.vx; p.y += p.vy; p.r += (R - p.r) * .14; }
+    if (p.r < .03) return; g.fillStyle = p.c; g.beginPath(); g.arc(ox + p.x * S, oy + p.y * S, p.r * S / N, 0, 6.283); g.fill(); }); } requestAnimationFrame(draw); };
+cv.addEventListener('pointermove', (e) => { if (TK.still) return; const r = cv.getBoundingClientRect(), d = cv.width / r.width, mx = ((e.clientX - r.left) * d - (W - S) / 2) / S, my = ((e.clientY - r.top) * d - (H - S) / 2) / S; P.forEach((p) => { const x = p.x - mx, y = p.y - my, q = x * x + y * y; if (q < .006) { p.vx += x * .22; p.vy += y * .22; } }); });
+fit(); addEventListener('resize', fit); new ResizeObserver(fit).observe(cv); requestAnimationFrame(draw);
+picture('face', 'mascot.jpg', 1.14, true).then(() => pose('face'));
+[...new Set(menu.map((m) => m.pic).filter(Boolean))].forEach((p) => picture('dish-' + p, p + '.webp', .9)); packs.forEach((p) => picture('pack-' + p.id, `pack-${p.id}.webp`, .96)); picture('founder', 'founder.webp', 1);
+const showShape = (list) => { const s = list[0]; if (!s) return; const [k, id] = s.split(':'); const n = k === 'dish' ? 'dish-' + menu.find((m) => m.code === id)?.pic : k === 'pack' ? 'pack-' + id : { outlet: 'pin', app: 'qr', shop: 'pack-classic', founder: 'founder' }[k]; if (!shapes[n]) return; pose(n); clearTimeout(back); back = setTimeout(() => pose('face'), 8000); };
+
+// ---- The conversation ----
+const API = document.querySelector('meta[name=tk-agent]').content, history = [], log = $('log'), chips = $('chips'); let busy = false, speak = false;
+const note = (live) => { $('note').textContent = live ? 'Ah Kee is an AI and can be wrong. Please check with the outlet if it matters.' : 'Demo: answers are built in, not live AI yet.'; }; note(!!API);
+const el = (cls, text = '') => { const d = document.createElement('div'); d.className = 'msg ' + cls; const p = document.createElement('p'); p.textContent = text; d.append(p); log.append(d); log.scrollTop = log.scrollHeight; return d; };
+const setChips = (list) => { chips.replaceChildren(...list.map((t) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.onclick = () => ask(t); return b; })); chips.scrollLeft = 0; };
+const START = ['What’s a 1+1?', 'Something under RM6', 'Outlets in PJ', 'Kopi for home', 'How do I earn points?'];
+const card = (s) => { const i = s.indexOf(':'), k = i < 0 ? s : s.slice(0, i), id = s.slice(i + 1), L = TK.links; let d; if (k === 'dish') { const m = menu.find((x) => x.code === id); d = m && [L.menu, m.pic, m.name, rm(m.price)]; } else if (k === 'pack') { const p = packs.find((x) => x.id === id); d = p && [L.shop, 'pack-' + id, p.name, rm(p.price)]; } else if (k === 'outlet') { const o = TK.outlets.find((x) => x.name === id); d = o && [o.url, '', o.name, 'Open the map']; } else d = { app: [L.web, '', 'Thong Kee app', 'Order now'], shop: [L.shop, '', 'Online shop', 'See the packs'], facebook: [L.fb, '', 'Facebook', 'Message us'] }[k]; if (!d) return null;
+  const a = document.createElement('a'); a.href = d[0]; a.target = '_blank'; a.rel = 'noopener'; if (d[1]) { const im = new Image(); im.src = `${TK.img}${d[1]}.webp`; im.alt = ''; a.append(im); } const t = document.createElement('span'); t.textContent = d[2]; const sm = document.createElement('small'); sm.textContent = d[3]; t.append(sm); a.append(t); return a; };
+const addCards = (m, list) => { const c = list.map(card).filter(Boolean); if (!c.length) return; const d = document.createElement('div'); d.className = 'cards'; d.append(...c); m.append(d); };
+const say = (text) => { if (!speak || !window.speechSynthesis) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = /[一-鿿]/.test(text) ? 'zh-CN' : 'en-MY'; speechSynthesis.speak(u); };
+// The live AI ends its reply with [[show dish:200 outlet:Sri Petaling app]]
+const split = (raw) => { const i = raw.indexOf('[['); if (i < 0) return { text: raw.replace(/\[$/, '').trim(), show: [] }; return { text: raw.slice(0, i).trim(), show: raw.slice(i).match(/(?:dish|pack|outlet):.+?(?=\s+(?:dish:|pack:|outlet:|app\b|shop\b)|\]|$)|\b(?:app|shop)\b/g) || [] }; };
+async function live(onText) { const ctl = new AbortController(); let tm = setTimeout(() => ctl.abort(), 20000); try { const res = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: history.slice(-12) }), signal: ctl.signal }); if (!res.ok) throw 0; const rd = res.body.getReader(), td = new TextDecoder(); let raw = ''; for (;;) { const { done, value } = await rd.read(); if (done) break; clearTimeout(tm); tm = setTimeout(() => ctl.abort(), 20000); raw += td.decode(value, { stream: true }); onText(split(raw).text); } if (!split(raw).text) throw 0; return { ...split(raw), ask: [] }; } finally { clearTimeout(tm); } }
+async function ask(text) { text = text.trim(); if (!text || busy) return; busy = true; const mine = el('me', text); history.push({ role: 'user', content: text }); setChips([]); mood = 'think'; const m = el('him wait'), p = m.firstChild; const type = (t) => { m.classList.remove('wait'); mood = 'talk'; p.textContent = t; log.scrollTop = log.scrollHeight; };
+  let r; if (API) { try { r = await live(type); type(r.text); note(true); } catch { r = null; note(false); } }
+  if (!r) { r = answer(text); await wait(TK.still ? 0 : 850); showShape(r.show); let out = ''; for (const w of r.text.split(/(?<= )/)) { out += w; type(out); if (!TK.still) await wait(38); } } else showShape(r.show);
+  addCards(m, r.show); history.push({ role: 'assistant', content: r.text }); say(r.text); setChips(r.ask.length ? r.ask : START.filter((s) => s !== text)); log.scrollTop = Math.min(log.scrollHeight, mine.offsetTop - log.offsetTop - 8); busy = false; setTimeout(() => { if (!busy) mood = 'idle'; }, 900); }
+window.ask = ask;
+$('form').onsubmit = (e) => { e.preventDefault(); const v = $('q').value; if (busy || !v.trim()) return; $('q').value = ''; ask(v); };
+$('voice').hidden = !window.speechSynthesis; $('voice').onclick = () => { speak = !speak; $('voice').setAttribute('aria-pressed', speak); if (!speak) speechSynthesis.cancel(); else say([...history].reverse().find((m) => m.role === 'assistant')?.content || 'Morning boss!'); };
+el('him', 'Morning boss! Eat what today?'); setChips(START);
+// Dock the chat when the hero is out of view
+let heroSeen = true, docked = false; const dock = (on) => { docked = on; const seat = on ? document.body : $('seat'); document.body.classList.toggle('dock', on); seat.append($('chat')); $('call').classList.toggle('up', !on && !heroSeen); log.scrollTop = log.scrollHeight; if (on && matchMedia('(hover: hover)').matches) $('q').focus({ preventScroll: true }); };
+// Keep the docked chat above the phone keyboard
+const vv = window.visualViewport; if (vv) { const tall = () => { document.documentElement.style.setProperty('--tall', vv.height + 'px'); document.documentElement.style.setProperty('--top', vv.offsetTop + 'px'); }; tall(); vv.addEventListener('resize', tall); vv.addEventListener('scroll', tall); }
+new IntersectionObserver((e) => { heroSeen = e[0].isIntersecting; if (heroSeen && docked) dock(false); $('call').classList.toggle('up', !heroSeen && !docked); }, { threshold: .12 }).observe($('hero'));
+$('call').onclick = () => dock(true); $('shut').onclick = () => { dock(false); $('call').focus({ preventScroll: true }); }; addEventListener('keydown', (e) => { if (e.key === 'Escape' && docked) $('shut').click(); });
+document.querySelectorAll('[data-ask]').forEach((b) => b.addEventListener('click', () => { if (!heroSeen) dock(true); ask(b.dataset.ask); }));
+</script>
+</body>
+</html>

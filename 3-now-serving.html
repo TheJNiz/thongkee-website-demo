@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en-MY">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thong Kee Kopitiam | Now serving</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="lib/tk.css">
+<style>
+:root { --amber: #fbaf2a; --black: #171412; --flap: #26221f; --cream: #fff3d9; --green: #1f5b32; --red: #c62f1f; --gut: clamp(18px, 4.4vw, 76px); --c: "Barlow Condensed", "Arial Narrow", sans-serif; }
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--amber); color: var(--black); font: 500 clamp(17px, 1.25vw, 20px)/1.5 Barlow, system-ui, sans-serif; overflow-x: clip; }
+h2 { font: 700 clamp(56px, 8vw, 136px)/.9 var(--c); letter-spacing: -.015em; text-wrap: balance; }
+a { color: inherit; text-underline-offset: 4px; } ul { list-style: none; padding: 0; } img { display: block; max-width: 100%; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+button, .btn { display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; border: 0; border-radius: 6px; background: var(--red); color: #fff; font: 700 1em Barlow, sans-serif; text-decoration: none; cursor: pointer; } button:hover, .btn:hover { background: var(--black); }
+section { padding: clamp(80px, 10vw, 152px) var(--gut); position: relative; }
+/* Split flaps */
+.flap { display: flex; gap: .06em; font: 700 1em/1 var(--c); }
+.flap i { position: relative; flex: 1; min-width: 0; aspect-ratio: .68; font-style: normal; display: grid; place-items: center; background: linear-gradient(#302b27 49%, #0c0a09 49% 51%, var(--flap) 51%); color: var(--cream); border-radius: .07em; overflow: hidden; container-type: inline-size; }
+.flap i b { font: 700 118cqw/1 var(--c); }
+.flap i::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: #0c0a09; }
+.flap i.t b { animation: tick .07s linear; } @keyframes tick { from { transform: scaleY(.1); } }
+.flap i.a b { color: var(--amber); }
+header { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 36px); padding: 12px var(--gut); font-weight: 600; } header .logo { margin-right: auto; } header img { width: 92px; } header a:not(.btn) { text-decoration: none; padding: 10px 0; } header a:not(.btn):hover { text-decoration: underline; } header .btn { min-height: 44px; background: var(--black); } header .btn:hover { background: var(--red); }
+/* Hero */
+.hero { padding-top: 6px; padding-bottom: 0; }
+.board { background: var(--black); padding: clamp(10px, 1.5vw, 24px); border-radius: 14px; box-shadow: 0 26px 50px rgb(70 35 0 / .4), inset 0 0 0 3px #3a332e; display: grid; gap: clamp(5px, .7vw, 12px); }
+.under { display: grid; grid-template-columns: 1.1fr minmax(290px, .8fr) auto; gap: clamp(24px, 5vw, 88px); align-items: start; padding-top: clamp(28px, 3vw, 48px); min-height: 400px; }
+.under > div:first-child p { max-width: 26em; margin-bottom: 22px; font-size: 1.1em; }
+.slot { position: relative; padding-top: 22px; }
+.slot::before { content: ""; position: absolute; top: 0; left: -14px; right: -14px; height: 26px; border-radius: 13px; background: linear-gradient(#0c0a09, #3a332e); z-index: 2; }
+.paper { overflow: hidden; padding: 0 2px 30px; } .ticket { background: #fffdf7; padding: 34px 22px 26px; text-align: center; transform: translateY(-101%); box-shadow: 0 10px 22px rgb(70 35 0 / .3); clip-path: polygon(0 0, 100% 0, 100% 98%, 95% 100%, 90% 98%, 85% 100%, 80% 98%, 75% 100%, 70% 98%, 65% 100%, 60% 98%, 55% 100%, 50% 98%, 45% 100%, 40% 98%, 35% 100%, 30% 98%, 25% 100%, 20% 98%, 15% 100%, 10% 98%, 5% 100%, 0 98%); }
+.ticket.out { animation: print 1.3s steps(14) forwards; } @keyframes print { to { transform: none; } }
+.ticket strong { display: block; font: 700 clamp(84px, 8.6vw, 140px)/.95 var(--c); } .ticket .flap { width: 100%; margin-top: 14px; }
+.under .cup { height: 400px; width: auto; align-self: end; transform: translateY(105%); transition: transform .8s cubic-bezier(.2, 1.2, .3, 1); } .under .cup.up { transform: translateY(12px); } .under { overflow: clip; overflow-clip-margin: 30px; }
+/* Ticker */
+#led { display: block; width: 100%; height: clamp(76px, 8vw, 120px); background: #0c0a09; }
+/* Machines */
+.mach { background: var(--black); color: var(--cream); }
+.mach ol { list-style: none; padding: 0; margin-top: 56px; display: grid; gap: 10px; }
+.mach li { display: grid; grid-template-columns: minmax(0, 1.5fr) 1fr 22px; gap: clamp(16px, 3vw, 56px); align-items: center; padding: 8px 0; } .mach li::after { content: ""; width: 18px; height: 18px; border-radius: 50%; background: #52f07a; box-shadow: 0 0 18px #52f07a; } .mach li:nth-child(1)::after { animation: lamp 2s infinite; } .mach li::after { animation: lamp 2.6s infinite; } @keyframes lamp { 50% { opacity: .35; } }
+/* Menu */
+.menu { background: var(--cream); } .menu .wrap { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(24px, 5vw, 90px); margin-top: 48px; align-items: center; }
+.menu li button { width: 100%; display: grid; grid-template-columns: 2.4em 1fr auto; gap: 18px; text-align: left; background: none; color: inherit; padding: 8px 12px; border-radius: 8px; font: 700 clamp(28px, 3.1vw, 50px)/1.1 var(--c); min-height: 0; } .menu li button span:first-child { color: var(--red); } .menu li button:hover, .menu li button.on { background: var(--black); color: var(--amber); } .menu li button.on span:first-child { color: inherit; }
+.plate { position: relative; aspect-ratio: 1; display: grid; place-items: center; } .plate::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--amber); } .plate img { position: absolute; inset: 7%; width: 86%; height: 86%; object-fit: contain; filter: drop-shadow(0 24px 20px rgb(60 30 0 / .35)); } .plate img.new { animation: serve .5s cubic-bezier(.2, 1.3, .4, 1); } @keyframes serve { from { transform: translateX(60%) rotate(24deg); opacity: 0; } }
+/* Story */
+.story { background: var(--green); color: var(--cream); display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(28px, 6vw, 110px); align-items: center; padding-right: 0; padding-block: 0; } .story img { width: 100%; height: 100%; min-height: 720px; object-fit: cover; object-position: 50% 70%; } .story .flap { width: min(100%, 520px); margin-bottom: 34px; } .story > div { padding-block: 88px; } .story p { max-width: 29em; margin-top: 20px; }
+/* App */
+.app { display: grid; grid-template-columns: 1fr auto 1fr; gap: clamp(24px, 5vw, 80px); align-items: center; } .app [data-phone] { font-size: clamp(14px, 1.25vw, 18px); } .get { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; } .app p { max-width: 24em; margin-top: 18px; } .pass { background: #fffdf7; padding: 28px; border-radius: 12px; max-width: 300px; justify-self: end; text-align: center; font-weight: 600; } .pass div { margin-bottom: 14px; }
+/* Belt */
+.shop { background: var(--red); color: #fff; padding-inline: 0; overflow: hidden; } .shop .head { padding: 0 var(--gut); display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: end; } .shop .btn { background: var(--amber); color: var(--black); } .shop .btn:hover { background: #fff; }
+.belt { display: flex; width: max-content; margin-top: 64px; animation: belt 40s linear infinite; } .belt:hover, .belt:focus-within { animation-play-state: paused; } @keyframes belt { to { transform: translateX(-50%); } }
+.belt a { width: clamp(250px, 23vw, 380px); text-decoration: none; text-align: center; } .belt img { height: clamp(260px, 25vw, 400px); margin: 0 auto -8px; position: relative; filter: drop-shadow(0 12px 12px rgb(0 0 0 / .35)); } .belt span { display: block; border-top: 34px solid var(--black); border-image: repeating-linear-gradient(90deg, #171412 0 30px, #37302b 30px 34px) 34; padding: 18px 10px 0; font: 700 1.5em/1.15 var(--c); } .belt small { display: block; font: 600 17px Barlow; }
+/* Outlets */
+.outs { background: var(--black); color: var(--cream); } .outs ul { margin-top: 48px; columns: 2; column-gap: clamp(28px, 5vw, 90px); } .outs li { break-inside: avoid; } .outs li a { display: grid; grid-template-columns: 1fr auto; gap: 4px 20px; align-items: baseline; padding: 12px 0; border-bottom: 2px solid #3a332e; text-decoration: none; } .outs b { font: 700 clamp(34px, 3.6vw, 58px)/1 var(--c); color: var(--amber); } .outs a:hover b { color: #fff; } 
+footer { background: var(--black); color: var(--cream); padding: 24px var(--gut) 84px; display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; } footer a { margin-left: 20px; display: inline-block; padding: 6px 0; }
+@media (max-width: 820px) { .hide-s { display: none; } .under, .menu .wrap, .story, .app { grid-template-columns: minmax(0, 1fr); } .under { padding-bottom: 0; } .under .cup { height: 300px; justify-self: center; } .mach li { grid-template-columns: 1fr 22px; } .mach li p { grid-row: 2; } .menu .plate { grid-row: 1; max-width: 320px; justify-self: center; width: 100%; } .story { padding-right: var(--gut); } .story img { min-height: 0; aspect-ratio: 1; margin-inline: calc(-1 * var(--gut)); width: 100vw; max-width: none; } .app [data-phone] { justify-self: center; } .pass { display: none; } .outs ul { columns: 1; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; transition: none !important; } .ticket.out { transform: none; } .belt { width: auto; overflow-x: auto; } }
+</style>
+</head>
+<body>
+<header><a class="logo" href="#top" aria-label="Thong Kee, back to top"><img src="images/logo.webp" alt=""></a><a class="hide-s" href="#menu">Menu</a><a class="hide-s" href="#shop">Shop</a><a class="hide-s" href="#outlets">Outlets</a><a class="btn" href="#app">Get the app</a></header>
+<main id="top">
+<section class="hero"><h1 class="board" id="hello" aria-label="Morning boss, eat what today?"></h1>
+  <div class="under"><div><p>The kopitiam that shouted your order across the room has learned to use a screen. Same kopi. Less shouting.</p><button id="take" type="button">Take a number</button></div>
+    <div class="slot"><div class="paper"><div class="ticket" id="ticket" aria-live="polite"><span>Your number</span><strong id="num">1088</strong><span>TK 1+1, iced</span><div class="flap" id="status"></div></div></div></div>
+    <img class="cup" id="cup" src="images/cup.webp" alt="" width="408" height="699"></div></section>
+<canvas id="led" role="img" aria-label="Scrolling sign: order by kiosk, QR or app"></canvas>
+<section class="mach"><h2>All systems kopi</h2><ol id="mach"></ol></section>
+<section class="menu" id="menu"><h2>On the board</h2><div class="wrap"><ul id="dishes"></ul><div class="plate"><img id="dish" src="images/cup.webp" alt=""></div></div><p style="margin-top:32px"><a class="btn" data-link="menu">See the full menu</a></p></section>
+<section class="story"><div><div class="flap" id="year" aria-label="Since 1988"></div><h2>Still pouring</h2><p>Wong Mun Thong’s mix of Hainan coffee and tea became the 1+1. More than 30 years of pouring went into it.</p><p>We keep adding screens. He keeps the recipe.</p></div><img loading="lazy" src="images/counter.webp" alt="Wong Mun Thong laughing as he pulls tea behind his counter"></section>
+<section class="app" id="app"><div><h2>Order before you&nbsp;arrive</h2><p>Use the app before you leave home. Pick it up, or have it sent over, and collect points as you go.</p><div class="get" data-stores></div></div><div data-phone></div><div class="pass"><div data-qr="#171412"></div>Scan to order in your browser</div></section>
+<section class="shop" id="shop"><div class="head"><h2>Now arriving: your&nbsp;kitchen</h2><a class="btn" data-link="shop">Go to the shop</a></div><div class="belt" id="belt"></div></section>
+<section class="outs" id="outlets"><h2>Thirteen places to sit&nbsp;down</h2><ul id="outs"></ul></section>
+</main>
+<footer><p>Thong Kee Malaysia Kopitiam, since 1988</p><p><a data-link="ig">Instagram</a><a data-link="fb">Facebook</a><a data-link="shop">Shop</a></p></footer>
+<script src="lib/tk.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const AZ = ' ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+// A row of flaps. set() rolls each one through a few letters, then lands.
+const flaps = (el, n, cls = '') => { const row = el.classList.contains('flap') ? el : el.appendChild(Object.assign(document.createElement('span'), { className: 'flap' })); const cells = Array.from({ length: n }, () => { const i = document.createElement('i'); if (cls) i.className = cls; i.setAttribute('aria-hidden', 'true'); i.innerHTML = '<b></b>'; row.append(i); return i; }); const put = (i, ch) => { i.firstChild.textContent = ch; };
+  return (text) => { text = text.padEnd(n); cells.forEach((c, k) => { clearInterval(c.tm); const to = text[k]; if (TK.still) return put(c, to); if (c.firstChild.textContent === to) return; let left = 3 + Math.floor(k * .6) + Math.floor(Math.random() * 3); c.tm = setInterval(() => { c.classList.remove('t'); void c.offsetWidth; c.classList.add('t'); if (--left <= 0) { put(c, to); clearInterval(c.tm); } else put(c, AZ[Math.floor(Math.random() * AZ.length)]); }, 62); }); }; };
+const hi = [0, 1, 2].map((i) => flaps($('hello'), 12, i === 2 ? 'a' : ''));
+const greet = [['MORNING BOSS', 'EAT WHAT', 'TODAY?'], ['PAGI BOSS', 'MAKAN APA', 'HARI INI?'], ['JOU SAN BOSS', 'SIK MAT YE', 'AH?']]; let gi = 0; const say = () => { greet[gi++ % 3].forEach((t, i) => hi[i](t)); }; say(); if (!TK.still) setInterval(() => scrollY < innerHeight && say(), 6500);
+// Ticket
+const st = flaps($('status'), 10); let no = 1088, tms = [];
+const take = () => { tms.forEach(clearTimeout); const t = $('ticket'); t.classList.remove('out'); void t.offsetWidth; $('num').textContent = no++; $('cup').classList.remove('up'); t.classList.add('out'); st('QUEUED'); tms = [setTimeout(() => st('BREWING'), 2600), setTimeout(() => { st('READY BOSS'); $('cup').classList.add('up'); }, 5200)]; }; $('take').onclick = take; setTimeout(take, 900);
+// LED sign: text drawn small, then each pixel becomes a lamp
+const led = $('led'), lx = led.getContext('2d'); const small = document.createElement('canvas'), sx = small.getContext('2d', { willReadFrequently: true }); const msg = 'TK 1+1 RM5.70    TAP THE KIOSK    SCAN YOUR TABLE    ORDER ON THE APP    CHAR KUEH TEOW RM10.90    '; let data, sw, off = 0;
+const ledInit = () => { sx.font = '700 15px Barlow Condensed'; sw = Math.ceil(sx.measureText(msg).width); small.width = sw; small.height = 16; sx.font = '700 15px Barlow Condensed'; sx.textBaseline = 'middle'; sx.fillText(msg, 0, 9); data = sx.getImageData(0, 0, sw, 16).data; const r = led.getBoundingClientRect(), d = Math.min(devicePixelRatio, 2); led.width = r.width * d; led.height = r.height * d; };
+const ledDraw = () => { const s = led.height / 18, n = Math.ceil(led.width / s); lx.clearRect(0, 0, led.width, led.height); for (let x = 0; x < n; x++) for (let y = 0; y < 16; y++) { const on = data[(y * sw + ((x + off) % sw)) * 4 + 3] > 110; lx.fillStyle = on ? '#ffb21f' : '#231c16'; lx.beginPath(); lx.arc((x + .5) * s, (y + 1.5) * s, s * .38, 0, 7); lx.fill(); } };
+document.fonts.load('700 15px "Barlow Condensed"').then(() => { ledInit(); ledDraw(); let vis = false; new IntersectionObserver((e) => { vis = e[0].isIntersecting; }).observe(led); if (!TK.still) setInterval(() => { if (vis) { off++; ledDraw(); } }, 45); addEventListener('resize', () => { ledInit(); ledDraw(); }); });
+// Machines
+[['KIOSK', 'Tap what you want, choose how sweet, and pay at the screen.'], ['QR TABLE', 'Scan the code at your seat. Order without getting up.'], ['ORDER BOARD', 'Your number moves from preparing to ready. Come when it lights.'], ['QUEUE CALL', 'Full house? Take a number, and we’ll call when there’s a table.'], ['MENU SCREEN', 'The day’s dishes, up in lights above the counter.']].forEach(([w, p]) => { const li = document.createElement('li'); li.innerHTML = `<h3 class="flap" aria-label="${w}" style="margin:0"></h3><p>${p}</p>`; $('mach').append(li); const f = flaps(li.firstChild, 11); new IntersectionObserver((e, io) => { if (e[0].isIntersecting) { f(w); io.disconnect(); } }, { threshold: .4 }).observe(li); });
+// Menu
+$('dishes').innerHTML = TK.menu.map((m, i) => `<li><button type="button" class="${i ? '' : 'on'}" data-i="${i}"><span>${m.code}</span><span>${m.name}</span><span>${m.price}</span></button></li>`).join(''); const pick = (e) => { const b = e.target.closest('button'); if (!b || b.classList.contains('on')) return; document.querySelectorAll('#dishes .on').forEach((x) => x.classList.remove('on')); b.classList.add('on'); const d = $('dish'); d.src = `${TK.img}${TK.menu[b.dataset.i].pic}.webp`; d.classList.remove('new'); void d.offsetWidth; d.classList.add('new'); }; ['pointerover', 'focusin', 'click'].forEach((n) => $('dishes').addEventListener(n, pick));
+// Year rolls from now back to 1988
+const yr = flaps($('year'), 4); yr(String(new Date().getFullYear())); new IntersectionObserver((e, io) => { if (e[0].isIntersecting) { setTimeout(() => yr('1988'), 900); io.disconnect(); } }, { threshold: .9 }).observe($('year'));
+const packs = TK.packs.map((p) => `<a href="${TK.links.shop}" target="_blank" rel="noopener"><img src="${TK.img}pack-${p.id}.webp" alt=""><span>${p.name}<small>RM${p.price}</small></span></a>`).join(''); $('belt').innerHTML = packs + packs + packs + packs; [...$('belt').children].slice(4).forEach((a) => { a.tabIndex = -1; a.setAttribute('aria-hidden', 'true'); });
+$('outs').innerHTML = TK.outlets.map((o) => `<li><a target="_blank" rel="noopener" href="${o.url}"><b>${o.name}</b><span>${o.area}</span></a></li>`).join('');
+</script>
+</body>
+</html>
